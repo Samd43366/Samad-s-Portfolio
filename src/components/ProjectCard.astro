@@ -6,15 +6,16 @@ import { tone } from '../lib/tone';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  cell?: string;
 }
 
-const { project } = Astro.props;
+const { project, cell = '' } = Astro.props;
 const { title, summary, status, stack, repo, demo, accent } = project.data;
 
 const statusLabel = { live: 'Live', building: 'In progress', planned: 'Planned' } as const;
 ---
 
-<article class="card project-card" data-accent={accent}>
+<article class:list={['card', 'project-card', cell]} data-accent={accent}>
   <ProjectArt id={project.id} />
   <div class="project-body">
     <div class="project-top">

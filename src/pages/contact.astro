@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
-const rows = [
-  { href: `mailto:${site.email}`, title: 'Email', sub: site.email, mono: true },
-  { href: site.github, title: 'GitHub', sub: site.github.replace(/^https?:\/\//, '') },
-  site.linkedin ? { href: site.linkedin, title: 'LinkedIn', sub: site.linkedin.replace(/^https?:\/\/(www\.)?/, '') } : null,
-  site.freelancer ? { href: site.freelancer, title: 'Freelancer', sub: site.freelancer.replace(/^https?:\/\/(www\.)?/, '') } : null,
-  { href: '/resume.pdf', title: 'Resume', sub: 'PDF, one page' },
-].filter(Boolean) as { href: string; title: string; sub: string; mono?: boolean }[];
+const others = [
+  { href: site.github, title: 'GitHub', sub: site.github.replace(/^https?:\/\//, ''), tint: 'blue' },
+  { href: '/resume.pdf', title: 'Resume', sub: 'PDF, one page', tint: 'green' },
+  site.linkedin ? { href: site.linkedin, title: 'LinkedIn', sub: site.linkedin.replace(/^https?:\/\/(www\.)?/, ''), tint: 'violet' } : null,
+  site.freelancer ? { href: site.freelancer, title: 'Freelancer', sub: site.freelancer.replace(/^https?:\/\/(www\.)?/, ''), tint: 'orange' } : null,
+].filter(Boolean) as { href: string; title: string; sub: string; tint: string }[];
 ---
 
 <Base title="Contact" description="Email, GitHub and resume.">
@@ -16,25 +15,27 @@ const rows = [
     <h1>Contact</h1>
     <p class="lede">Email is the fastest way to reach me.</p>
   </div>
-  <div class="wrap">
-    <div class="card" style="max-width:40rem;">
-      <ul class="contact-list">
-        {
-          rows.map((r) => (
-            <li>
-              <a class="contact-row" href={r.href}>
-                <div>
-                  <strong>{r.title}</strong>
-                  <span class:list={{ mono: r.mono }}>{r.sub}</span>
-                </div>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 9 9 3M4 3h5v5"></path>
-                </svg>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <div class="wrap bento">
+    <a class="card card--vivid cell contact-tile" href={`mailto:${site.email}`}>
+      <svg class="vivid-hex" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M40 4 66 19v30L40 64 14 49V19z"></path>
+        <path d="M82 40 108 55v30L82 100 56 85V55z"></path>
+        <path d="M26 56 40 64v16L26 88 12 80V64z"></path>
+      </svg>
+      <div class="card-head">
+        <h2>Email</h2>
+        <p class="mono">{site.email}</p>
+      </div>
+    </a>
+    {
+      others.map((o) => (
+        <a class="card contact-tile cell cell--6" data-tint={o.tint} href={o.href}>
+          <div class="card-head">
+            <h2>{o.title}</h2>
+            <p>{o.sub}</p>
+          </div>
+        </a>
+      ))
+    }
   </div>
 </Base>
