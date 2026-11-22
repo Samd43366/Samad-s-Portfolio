@@ -28,6 +28,8 @@
   --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
+  --grid: color-mix(in srgb, var(--ink) 9%, transparent);
+
   --r-lg: 1.25rem;
   --r-md: 0.75rem;
   --wrap: 72rem;
@@ -137,6 +139,23 @@ body::before {
     radial-gradient(42rem 24rem at 12% 0%, color-mix(in srgb, var(--a, var(--c-blue)) 26%, transparent), transparent 70%),
     radial-gradient(38rem 22rem at 88% 6%, color-mix(in srgb, var(--a2, var(--c-violet)) 22%, transparent), transparent 70%),
     radial-gradient(30rem 16rem at 55% 0%, color-mix(in srgb, var(--c-green) 16%, transparent), transparent 70%);
+}
+
+/* A faint ruled grid behind the top of every page, fading out toward the edges. */
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 15%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 15%, transparent 72%);
 }
 
 ::selection {
@@ -755,17 +774,6 @@ a {
 }
 
 /* Project cards ------------------------------------------------------ */
-.project-grid {
-  display: grid;
-  gap: var(--gap);
-}
-
-@media (min-width: 52rem) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .project-card {
   padding: 0;
   overflow: hidden;
@@ -820,7 +828,7 @@ a {
 .art {
   display: block;
   width: 100%;
-  height: auto;
+  height: clamp(9.5rem, 17vw, 13.5rem);
   background: linear-gradient(
     135deg,
     color-mix(in srgb, var(--a, var(--c-blue)) 34%, var(--surface-2)),
@@ -1140,5 +1148,105 @@ a {
 @media (max-width: 36rem) {
   .vivid-hex {
     display: none;
+  }
+}
+
+
+/* Fact tiles: one number and one plain label. */
+.stat {
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.stat-value {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(2.75rem, 2rem + 2.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: color-mix(in srgb, var(--t, var(--c-gray)) 60%, var(--ink));
+}
+
+.stat-label {
+  margin: 0;
+  max-width: 26ch;
+  color: var(--ink-2);
+}
+
+/* Contact tiles are whole-card links */
+.contact-tile {
+  min-height: 9rem;
+  justify-content: flex-end;
+  text-decoration: none;
+}
+
+.contact-tile:hover {
+  border-color: var(--ink-3);
+}
+
+.contact-tile .card-head p {
+  overflow-wrap: anywhere;
+}
+
+/* Scroll-linked motion ----------------------------------------------
+   Everything below is an enhancement. A browser without scroll-driven animations,
+   or a visitor who asks for reduced motion, sees the finished static page. */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A thin bar that fills as the page scrolls, so long pages show where you are. */
+    .progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 3px;
+      z-index: 30;
+      background: linear-gradient(90deg, var(--c-blue), var(--c-violet), var(--c-pink));
+      transform-origin: 0 50%;
+      animation: progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* The home hero: as the page scrolls away, the Naija Pulse card lifts and the grid cells
+       shrink away one after another. The headline and buttons do not move. */
+    .hero-art {
+      view-timeline: --hero block;
+      animation: hero-lift linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hxc {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cell-away linear both;
+      animation-timeline: --hero;
+      animation-range: exit calc(var(--i) * 0.7%) exit calc(var(--i) * 0.7% + 45%);
+    }
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-lift {
+  to {
+    transform: translateY(-2rem) scale(0.96);
+  }
+}
+
+@keyframes cell-away {
+  to {
+    transform: scale(0.35);
   }
 }

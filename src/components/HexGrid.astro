@@ -20,7 +20,7 @@ for (let r = 0; r < rows; r++) {
     const cy = r * 1.5 * R + R;
     const h = Math.abs(Math.sin((c + 1) * 12.9898 + (r + 1) * 78.233) * 43758.5453) % 1;
     const level = h < 0.42 ? 0 : h < 0.6 ? 1 : h < 0.75 ? 2 : h < 0.86 ? 3 : h < 0.94 ? 4 : 5;
-    cells.push({ cx, cy, level, delay: (c + r) * 70, ring: rings.has(`${c},${r}`) });
+    cells.push({ cx, cy, level, delay: (c + r) * 70, i: r * cols + c, ring: rings.has(`${c},${r}`) });
   }
 }
 const width = cols * W + W / 2;
@@ -30,7 +30,7 @@ const height = (rows - 1) * 1.5 * R + 2 * R;
 <svg class="hexgrid" viewBox={`0 0 ${width.toFixed(0)} ${height.toFixed(0)}`} role="img" aria-label="Illustration of a hexagonal map grid">
   {
     cells.map((c) => (
-      <g>
+      <g class="hxc" style={`--i:${c.i}`}>
         <polygon class="hx" data-l={c.level} points={hexPoints(c.cx, c.cy, R - 2.5)} style={`--d:${c.delay}ms`} />
         {c.ring && (
           <>

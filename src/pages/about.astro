@@ -43,8 +43,8 @@ const built = [
     <div class="section-head"><h2 id="built">What I've built</h2></div>
     <div class="bento">
       {
-        built.map((b) => (
-          <div class="card cell cell--6" data-tint={b.tint}>
+        built.map((b, i) => (
+          <div class:list={['card', 'cell', i % 4 === 0 || i % 4 === 3 ? 'cell--7' : 'cell--5']} data-tint={b.tint}>
             <div class="card-head">
               <h3>{b.title}</h3>
               <p>{b.sub}</p>
