@@ -24,12 +24,22 @@ const hex = (cx: number, cy: number, r: number) =>
   }).join(' ');
 ---
 
-<svg class="art" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(0 25)">
   {
     id === 'naija-pulse' ? (
       <g>
         {flower.map(([x, y, f]) => (
           <polygon class={`art-fill-${f}`} points={hex(180 + x * W, 75 + y * 1.5 * R, R - 2)} />
+        ))}
+      </g>
+    ) : id === 'yk-agrivault' ? (
+      <g>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <ellipse class={`art-fill-${[1, 3, 1, 4, 1][i]}`} cx={72 + i * 54} cy="52" rx="19" ry="25" />
+        ))}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <ellipse class={`art-fill-${[4, 1, 2, 1, 3][i]}`} cx={99 + (i % 4) * 54} cy="104" rx="19" ry="25" />
         ))}
       </g>
     ) : id === 'bowen-ai' ? (
@@ -47,4 +57,5 @@ const hex = (cx: number, cy: number, r: number) =>
       </g>
     )
   }
+  </g>
 </svg>

@@ -13,7 +13,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft && d
 );
 const heroProject = projects.find((p) => p.id === 'naija-pulse');
 // Cards alternate wide and narrow so the grid is not a row of equal boxes.
-const spans = ['cell--7', 'cell--5', 'cell--5', 'cell--7'];
+const spans = projects.length % 3 === 0 ? ['cell--4'] : ['cell--7', 'cell--5', 'cell--5', 'cell--7'];
 const photo = findImage(site.photo);
 
 const stack = [
@@ -81,15 +81,19 @@ const stack = [
     <div class="bento">
       {projects.map((p, i) => <ProjectCard project={p} cell={`cell ${spans[i % spans.length]}`} />)}
 
-      <div class="card stat cell cell--4" data-tint="blue">
+      <div class="card stat cell cell--3" data-tint="orange">
+        <p class="stat-value">229</p>
+        <p class="stat-label">automated tests pass in YK AgriVault, 96 of them security attacks</p>
+      </div>
+      <div class="card stat cell cell--3" data-tint="blue">
         <p class="stat-value">8</p>
         <p class="stat-label">unit tests passing in Naija Pulse</p>
       </div>
-      <div class="card stat cell cell--4" data-tint="violet">
+      <div class="card stat cell cell--3" data-tint="violet">
         <p class="stat-value">37</p>
-        <p class="stat-label">regions its demo data covers: 36 states and the FCT</p>
+        <p class="stat-label">regions Naija Pulse's demo data covers: 36 states and the FCT</p>
       </div>
-      <div class="card stat cell cell--4" data-tint="green">
+      <div class="card stat cell cell--3" data-tint="green">
         <p class="stat-value">1+</p>
         <p class="stat-label">years writing Python</p>
       </div>

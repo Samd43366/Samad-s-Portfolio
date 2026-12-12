@@ -4,7 +4,7 @@ summary: "A community incident map for Nigeria: people report what is happening 
 status: building
 stack: [Python, FastAPI, PostgreSQL, PostGIS, H3, React, Leaflet]
 year: 2026
-order: 1
+order: 2
 accent: green
 repo: https://github.com/Samd43366/naija-pulse
 ---
