@@ -15,7 +15,7 @@ A customer picks a bird (live, killed and cleaned, or cut) or a crate of eggs, c
 
 The owner runs the shop from an admin area. One screen shows every open order with a single button for its next step. Another updates the day's prices and stock limits. A printable dispatch sheet lists what to prepare and what each rider collects. There are also party deals (a fixed bundle priced as a percentage off the day's prices), discount codes, delivery zones with fees and seasonal banners for Christmas and Eid.
 
-I built it for one shop in one city, not for scale. The source is in a private repository, so there is no code link here. I can walk through it on a call.
+I built it through my studio, Rigel Tech Hub, for one shop in one city, not for scale. The source is in a private repository, so there is no code link here. I can walk through it on a call.
 
 ## How it works
 
