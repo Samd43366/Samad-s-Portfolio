@@ -4,6 +4,12 @@ import { site } from '../data/site';
 
 const built = [
   {
+    tint: 'orange',
+    title: 'YK AgriVault',
+    sub: 'FastAPI, Jinja, Paystack, Docker',
+    text: 'A live online shop for a poultry seller in Ibadan: ordering, delivery windows, card and transfer payments, an admin dashboard and a dispatch sheet. 229 automated tests, 96 of them security attacks.',
+  },
+  {
     tint: 'violet',
     title: 'Bowen AI',
     sub: 'FastAPI, Qdrant, Gemini',
@@ -44,7 +50,10 @@ const built = [
     <div class="bento">
       {
         built.map((b, i) => (
-          <div class:list={['card', 'cell', i % 4 === 0 || i % 4 === 3 ? 'cell--7' : 'cell--5']} data-tint={b.tint}>
+          <div
+            class:list={['card', 'cell', i === built.length - 1 && i % 2 === 0 ? '' : i % 4 === 0 || i % 4 === 3 ? 'cell--7' : 'cell--5']}
+            data-tint={b.tint}
+          >
             <div class="card-head">
               <h3>{b.title}</h3>
               <p>{b.sub}</p>

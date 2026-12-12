@@ -4,7 +4,7 @@ summary: "A question-answering assistant for students that answers from course d
 status: building
 stack: [Python, FastAPI, Qdrant, Gemini]
 year: 2026
-order: 2
+order: 3
 accent: violet
 repo: https://github.com/Samd43366/bowen-ai
 ---
